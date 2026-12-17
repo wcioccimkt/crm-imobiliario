@@ -1,0 +1,1 @@
+{"description":"CRM open source para corretores de imóveis, rodando inteiro na Cloudflare gratuita (Worker + KV).","devDependencies":{"wrangler":"^4.0.0"},"license":"MIT","name":"crm-imobiliario","scripts":{"deploy":"wrangler deploy","dev":"wrangler dev","test":"node test/test.mjs"},"type":"module","version":"1.0.0"}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM Imobiliário</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topo">
+  <strong id="app-name">CRM Imobiliário</strong>
+  <button id="btn-sair" class="btn btn-ghost btn-small" hidden>Sair</button>
+</header>
+
+<main class="wrap">
+  <div id="msg" class="msg" hidden></div>
+
+  <!-- Login / primeiro acesso -->
+  <section id="tela-login" hidden>
+    <h1 id="login-titulo">Entrar</h1>
+    <p class="lead" id="login-texto"></p>
+    <form id="form-login" class="card">
+      <label>E-mail<input type="email" id="login-email" required autocomplete="username"></label>
+      <label>Senha<input type="password" id="login-senha" required minlength="6" autocomplete="current-password"></label>
+      <button class="btn btn-primary" type="submit" id="login-botao">Entrar</button>
+    </form>
+  </section>
+
+  <!-- CRM -->
+  <section id="tela-crm" hidden>
+    <form id="form-cliente" class="card">
+      <h2 id="cliente-titulo">Novo cliente interessado</h2>
+      <div class="form-grid">
+        <label>Nome *<input id="f-nome" required></label>
+        <label>WhatsApp / telefone<input id="f-whatsapp" placeholder="Ex.: (11) 99999-9999"></label>
+        <label>E-mail<input type="email" id="f-email"></label>
+        <label>Imóvel de interesse (código)<input id="f-imovelInteresse" placeholder="Ex.: AP0001"></label>
+        <label>Interesse<input id="f-interesse" placeholder="Ex.: Apartamento 2 dorm. frente mar"></label>
+        <label>Bairro desejado<input id="f-bairroDesejado" placeholder="Ex.: Centro"></label>
+        <label>Faixa de preço<input id="f-faixaPreco" placeholder="Ex.: Até R$ 600 mil"></label>
+        <label>Origem do contato<input id="f-origem" placeholder="Ex.: WhatsApp do site, indicação"></label>
+        <label>Etapa do funil
+          <select id="f-etapa">
+            <option value="interessado">Interessado</option>
+            <option value="visita">Visita</option>
+            <option value="proposta">Proposta</option>
+            <option value="fechado">Fechado</option>
+          </select>
+        </label>
+        <label class="full">Observações<textarea id="f-observacoes" rows="3"></textarea></label>
+      </div>
+      <div class="acoes">
+        <button class="btn btn-primary" type="submit" id="cliente-botao">Cadastrar cliente</button>
+        <button class="btn btn-ghost" type="button" id="cliente-cancelar" hidden>Cancelar</button>
+      </div>
+    </form>
+
+    <div class="card">
+      <h2 id="clientes-contagem">Clientes</h2>
+      <div class="form-grid">
+        <label>Buscar cliente<input id="busca" placeholder="Nome, telefone, e-mail, bairro, interesse…"></label>
+        <label>Filtrar por etapa
+          <select id="filtro-etapa">
+            <option value="todas">Todas as etapas</option>
+            <option value="interessado">Interessado</option>
+            <option value="visita">Visita</option>
+            <option value="proposta">Proposta</option>
+            <option value="fechado">Fechado</option>
+          </select>
+        </label>
+      </div>
+      <div class="acoes">
+        <button class="btn btn-ghost btn-small" type="button" id="btn-exportar">Exportar clientes (CSV)</button>
+        <label class="btn btn-ghost btn-small arquivo">Importar clientes (CSV)
+          <input type="file" id="input-importar" accept=".csv,text/csv" hidden>
+        </label>
+        <small>Importação aceita colunas nome, telefone, e-mail, interesse, bairro, faixa de preço e origem; duplicados são ignorados.</small>
+      </div>
+    </div>
+
+    <h2>Funil de vendas</h2>
+    <div id="funil" class="funil"></div>
+
+    <form id="form-lembrete" class="card">
+      <h2>Lembretes</h2>
+      <div class="form-grid">
+        <label>Lembrete *<input id="lem-titulo" required placeholder="Ex.: Ligar para o cliente João"></label>
+        <label>Data<input type="date" id="lem-data"></label>
+      </div>
+      <div class="acoes"><button class="btn btn-primary" type="submit">Criar lembrete</button></div>
+      <div id="lembretes"></div>
+    </form>
+  </section>
+</main>
+
+<footer class="rodape">
+  <small>Feito com o <a href="https://github.com/wcioccimkt/crm-imobiliario" rel="noopener">crm-imobiliario</a>, projeto open source (licença MIT).</small>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

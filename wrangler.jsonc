@@ -1,0 +1,26 @@
+{
+  // crm-imobiliario — configuração do Cloudflare Worker.
+  // Antes do primeiro deploy, crie o namespace KV e cole o id abaixo:
+  //   npx wrangler kv namespace create CRM_KV
+  "name": "crm-imobiliario",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-01-01",
+  "assets": {
+    "directory": "public",
+    "binding": "ASSETS"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "CRM_KV",
+      "id": "COLE_AQUI_O_ID_DO_KV"
+    }
+  ],
+  "vars": {
+    // Nome exibido na tela do CRM. Troque pela sua marca.
+    "APP_NAME": "CRM Imobiliário",
+    // E-mail autorizado a criar a senha no primeiro acesso.
+    // Deixe vazio para o primeiro e-mail informado virar o administrador
+    // (nesse caso, crie sua senha logo após publicar, antes de divulgar o endereço).
+    "ADMIN_EMAIL": ""
+  }
+}
