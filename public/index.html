@@ -29,6 +29,22 @@
 
   <!-- CRM -->
   <section id="tela-crm" hidden>
+    <div class="acoes" style="margin-bottom:1rem">
+      <button class="btn btn-whatsapp" type="button" id="btn-novo-whatsapp">💬 Novo contato do WhatsApp</button>
+    </div>
+    <form id="form-whatsapp-rapido" class="card" hidden>
+      <h2>Novo contato do WhatsApp</h2>
+      <p class="lead">Cadastro rápido: o cliente entra na etapa “interessado”, com origem WhatsApp e o primeiro contato registrado no histórico.</p>
+      <div class="form-grid">
+        <label>Nome *<input id="wa-nome" required placeholder="Nome do contato"></label>
+        <label>WhatsApp *<input id="wa-whatsapp" required placeholder="Ex.: (11) 99999-9999"></label>
+        <label>Interesse (opcional)<input id="wa-interesse" placeholder="Ex.: Apartamento 2 dorm. no Centro"></label>
+      </div>
+      <div class="acoes">
+        <button class="btn btn-whatsapp" type="submit">Cadastrar contato</button>
+        <button class="btn btn-ghost" type="button" id="wa-cancelar">Cancelar</button>
+      </div>
+    </form>
     <form id="form-cliente" class="card">
       <h2 id="cliente-titulo">Novo cliente interessado</h2>
       <div class="form-grid">

@@ -151,6 +151,49 @@ function formatarData(d) {
   return isNaN(dt) ? d : dt.toLocaleString('pt-BR', d.length <= 10 ? { dateStyle: 'short' } : { dateStyle: 'short', timeStyle: 'short' });
 }
 
+// Link de WhatsApp do cliente (wa.me), com DDI 55 quando faltar
+function linkWhatsApp(cli) {
+  let digitos = String(cli.whatsapp || '').replace(/\D/g, '');
+  if (digitos.startsWith('0')) digitos = digitos.replace(/^0+/, '');
+  if (digitos.length === 10 || digitos.length === 11) digitos = '55' + digitos;
+  if (digitos.length < 12 || digitos.length > 15) return null;
+  const primeiroNome = String(cli.nome || '').trim().split(/\s+/)[0] || '';
+  const marca = (status && status.appName) || 'CRM Imobiliário';
+  const interesse = cli.interesse ? ` sobre ${cli.interesse}` : ' sobre o imóvel que você procura';
+  const texto = `Olá${primeiroNome ? ', ' + primeiroNome : ''}! Aqui é da ${marca},${interesse}. Posso te ajudar?`;
+  return `https://wa.me/${digitos}?text=${encodeURIComponent(texto)}`;
+}
+function botaoWhatsApp(cli) {
+  const link = linkWhatsApp(cli);
+  return link
+    ? `<a class="btn btn-whatsapp btn-small" href="${esc(link)}" target="_blank" rel="noopener">💬 WhatsApp</a>`
+    : `<button class="btn btn-ghost btn-small" type="button" disabled title="Cadastre o WhatsApp/telefone do cliente para habilitar">💬 WhatsApp (sem telefone)</button>`;
+}
+
+$('btn-novo-whatsapp').addEventListener('click', () => {
+  const form = $('form-whatsapp-rapido');
+  form.hidden = !form.hidden;
+  if (!form.hidden) $('wa-nome').focus();
+});
+$('wa-cancelar').addEventListener('click', () => { $('form-whatsapp-rapido').hidden = true; });
+$('form-whatsapp-rapido').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const nome = $('wa-nome').value.trim();
+  const whatsapp = $('wa-whatsapp').value.trim();
+  const interesse = $('wa-interesse').value.trim();
+  try {
+    const d = await api('/api/crm/clientes', { method: 'POST', body: JSON.stringify({ nome, whatsapp, interesse, origem: 'WhatsApp', etapa: 'interessado' }) });
+    await api(`/api/crm/clientes/${d.cliente.id}/atendimentos`, {
+      method: 'POST',
+      body: JSON.stringify({ data: new Date().toISOString().slice(0, 10), tipo: 'whatsapp', anotacao: `Primeiro contato pelo WhatsApp${interesse ? ': ' + interesse : ''}.` }),
+    });
+    e.target.reset();
+    $('form-whatsapp-rapido').hidden = true;
+    avisar('Contato do WhatsApp cadastrado no funil.');
+    await carregar();
+  } catch (err) { avisar(err.message, false); }
+});
+
 function clientesFiltrados() {
   const filtro = $('filtro-etapa').value;
   const q = $('busca').value.trim().toLowerCase();
@@ -181,6 +224,7 @@ function cartaoCliente(cli) {
       <select data-acao="etapa">${ETAPAS.map((t) => `<option value="${t}" ${t === (cli.etapa || 'interessado') ? 'selected' : ''}>${t[0].toUpperCase() + t.slice(1)}</option>`).join('')}</select>
     </label>
     <div class="linha-botoes">
+      ${botaoWhatsApp(cli)}
       <button class="btn btn-ghost btn-small" data-acao="editar">Editar</button>
       <button class="btn btn-danger btn-small" data-acao="excluir">Excluir</button>
       <button class="btn btn-ghost btn-small" data-acao="historico">${aberto ? 'Ocultar histórico' : `Histórico completo (${eventos.length})`}</button>

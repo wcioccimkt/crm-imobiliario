@@ -27,6 +27,7 @@ CRM **open source** para corretores de imóveis e pequenas imobiliárias, rodand
 - **Clientes interessados** com nome, WhatsApp, e-mail, imóvel de interesse, interesse, bairro desejado, faixa de preço, origem do contato e observações
 - **Funil de vendas** em colunas: interessado → visita → proposta → fechado,
   com arrastar e soltar o cartão entre as colunas (ou pelo seletor no cartão)
+- **WhatsApp no cartão e cadastro rápido**: botão que abre a conversa no WhatsApp do cliente (wa.me, com DDI 55 quando faltar) e botão “Novo contato do WhatsApp” para cadastrar nome + número em segundos, já na etapa interessado e com o primeiro contato no histórico.
 - **Histórico completo por cliente**: linha do tempo com cadastro, atendimentos, visitas, notas e mudanças de etapa registradas automaticamente
 - **Atendimentos e visitas** com data, tipo (atendimento, visita, ligação, WhatsApp, proposta) e anotação
 - **Notas livres** por cliente, com data e hora

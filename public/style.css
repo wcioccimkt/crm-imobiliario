@@ -15,6 +15,7 @@ input, select, textarea { font: inherit; padding: .55rem .7rem; border: 1px soli
 .acoes { display: flex; gap: .8rem; margin-top: 1rem; flex-wrap: wrap; align-items: center; }
 .btn { font: inherit; font-weight: 700; border: 1px solid transparent; border-radius: 8px; padding: .6rem 1.1rem; cursor: pointer; display: inline-block; }
 .btn-primary { background: var(--primary); color: var(--primary-text); }
+.btn-whatsapp { background: #25d366; border-color: #25d366; color: #07301a; text-decoration: none; }
 .btn-ghost { background: transparent; border-color: var(--line); color: var(--text); }
 .btn-danger { background: transparent; border-color: var(--danger); color: var(--danger); }
 .btn-small { padding: .35rem .7rem; font-size: .85rem; }
