@@ -182,6 +182,19 @@ $('form-whatsapp-rapido').addEventListener('submit', async (e) => {
   const whatsapp = $('wa-whatsapp').value.trim();
   const interesse = $('wa-interesse').value.trim();
   try {
+    const numero = (v) => { let d = String(v || '').replace(/\D/g, '').replace(/^0+/, ''); if ((d.length === 12 || d.length === 13) && d.startsWith('55')) d = d.slice(2); return d; };
+    const existente = numero(whatsapp) ? clientes.find((c) => numero(c.whatsapp) === numero(whatsapp)) : null;
+    if (existente) {
+      await api(`/api/crm/clientes/${existente.id}/atendimentos`, {
+        method: 'POST',
+        body: JSON.stringify({ data: new Date().toISOString().slice(0, 10), tipo: 'whatsapp', anotacao: `Novo contato pelo WhatsApp${interesse ? ': ' + interesse : ''}.` }),
+      });
+      e.target.reset();
+      $('form-whatsapp-rapido').hidden = true;
+      avisar(`${existente.nome} já estava cadastrado(a) com esse WhatsApp — não criei duplicado e registrei o novo contato no histórico.`);
+      await carregar();
+      return;
+    }
     const d = await api('/api/crm/clientes', { method: 'POST', body: JSON.stringify({ nome, whatsapp, interesse, origem: 'WhatsApp', etapa: 'interessado' }) });
     await api(`/api/crm/clientes/${d.cliente.id}/atendimentos`, {
       method: 'POST',
