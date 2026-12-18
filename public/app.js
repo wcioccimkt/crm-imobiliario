@@ -131,7 +131,7 @@ $('input-importar').addEventListener('change', async (e) => {
   try {
     const csv = await file.text();
     const d = await api('/api/crm/clientes/importar', { method: 'POST', body: JSON.stringify({ csv }) });
-    avisar(`Importação concluída: ${d.importados} cliente(s) novo(s), ${d.ignorados} ignorado(s) (duplicado ou sem nome).`);
+    avisar(`Importação concluída: ${d.importados} cliente(s) novo(s), ${d.ignorados} ignorado(s) (duplicado ou sem nome).${d.excedentes ? ` Atenção: ${d.excedentes} linha(s) acima do limite de 10.000 por arquivo não entraram — importe o restante em outro arquivo.` : ''}`);
     await carregar();
   } catch (err) { avisar(err.message, false); }
 });

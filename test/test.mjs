@@ -106,4 +106,14 @@ assert.equal(r.dados.clientes.length, 1);
 assert.equal(r.dados.clientes[0].nome, 'João Exemplo');
 assert.equal(r.dados.clientes[0].etapa, 'proposta');
 
+
+// Importação grande: 2.500 linhas entram de uma vez (limite é 10.000 por arquivo)
+const linhasGrandes = ['nome;telefone;email'];
+for (let i = 0; i < 2500; i++) linhasGrandes.push(`Cliente ${i};(13) 90000-${String(i).padStart(4, '0')};cliente${i}@example.com`);
+r = await chamar('POST', '/api/crm/clientes/importar', { csv: linhasGrandes.join('\n') }, token);
+assert.equal(r.status, 200);
+assert.equal(r.dados.importados, 2500);
+assert.equal(r.dados.excedentes, 0);
+assert.equal(r.dados.totalLinhas, 2500);
+
 console.log('Todos os testes passaram ✅');

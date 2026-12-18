@@ -143,7 +143,7 @@ export async function handleApi(env, req, url) {
     const body = await req.json().catch(() => null);
     const csv = String(body?.csv || '');
     if (!csv.trim()) return json({ error: 'Arquivo CSV vazio.' }, 400);
-    if (csv.length > 500000) return json({ error: 'Arquivo muito grande (máximo ~500 KB).' }, 400);
+    if (csv.length > 5000000) return json({ error: 'Arquivo muito grande (máximo ~5 MB). Divida a planilha em partes e importe uma de cada vez.' }, 400);
     // Parser CSV simples com aspas; aceita ; ou , como separador (detecta na 1ª linha).
     const primeiraLinha = csv.split(/\r?\n/)[0] || '';
     const sep = (primeiraLinha.match(/;/g) || []).length >= (primeiraLinha.match(/,/g) || []).length ? ';' : ',';
@@ -185,7 +185,9 @@ export async function handleApi(env, req, url) {
     const chaveDup = (c) => (txt(c.email).toLowerCase() || txt(c.whatsapp).replace(/\D/g, '') || semAcento(c.nome));
     const existentes = new Set(clientes.map(chaveDup).filter(Boolean));
     let importados = 0, ignorados = 0;
-    for (const linha of dados.slice(0, 1000)) {
+    const LIMITE_IMPORTACAO = 10000;
+    const excedentes = Math.max(0, dados.length - LIMITE_IMPORTACAO);
+    for (const linha of dados.slice(0, LIMITE_IMPORTACAO)) {
       const pegar = (campo, pos) => txt(temCabecalho ? (idx[campo] >= 0 ? linha[idx[campo]] : '') : linha[pos]);
       const novo = camposCliente({
         nome: pegar('nome', 0), whatsapp: pegar('whatsapp', 1), email: pegar('email', 2),
@@ -208,7 +210,7 @@ export async function handleApi(env, req, url) {
       importados++;
     }
     if (importados) await salvarClientes(clientes);
-    return json({ ok: true, importados, ignorados });
+    return json({ ok: true, importados, ignorados, totalLinhas: dados.length, excedentes });
   }
   if (path === '/api/crm/clientes' && req.method === 'POST') {
     const body = await req.json().catch(() => null);
