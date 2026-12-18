@@ -2,6 +2,26 @@
 
 CRM **open source** para corretores de imóveis e pequenas imobiliárias, rodando inteiro na **Cloudflare gratuita**: um Worker + um namespace KV. Sem Supabase, sem servidor, sem mensalidade — seus clientes ficam na sua própria conta Cloudflare.
 
+## Veja como é
+
+*As telas abaixo usam clientes fictícios de exemplo.*
+
+**Funil de vendas** — interessados, visitas, propostas e fechados em colunas; arraste o cartão para mudar a etapa.
+
+![Funil de vendas com cartões de clientes nas colunas interessado, visita, proposta e fechado](docs/imagens/funil-de-vendas.svg)
+
+**Histórico completo do cliente** — cadastro, notas, atendimentos, visitas e propostas numa linha do tempo só.
+
+![Cartão de cliente com o histórico completo aberto](docs/imagens/historico-do-cliente.svg)
+
+**Busca, filtro e planilha** — encontre qualquer cliente e importe ou exporte contatos em CSV.
+
+![Busca de clientes, filtro por etapa e botões de importar e exportar CSV](docs/imagens/busca-de-clientes.svg)
+
+**Lembretes de follow-up** — para não esquecer de ligar para ninguém.
+
+![Lembretes com data e botões de marcar feito ou excluir](docs/imagens/lembretes.svg)
+
 ## O que ele faz
 
 - **Clientes interessados** com nome, WhatsApp, e-mail, imóvel de interesse, interesse, bairro desejado, faixa de preço, origem do contato e observações
@@ -75,6 +95,7 @@ src/worker.js    API e regras do CRM (Cloudflare Worker)
 public/          interface (HTML, CSS e JavaScript puros, sem build)
 test/test.mjs    testes automatizados da API
 exemplos/        planilha CSV fictícia para testar a importação
+docs/imagens/    prints de apresentação usados neste README
 wrangler.jsonc   configuração da Cloudflare (nome, KV, marca, e-mail admin)
 ```
 
