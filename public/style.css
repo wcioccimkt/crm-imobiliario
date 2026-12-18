@@ -23,9 +23,12 @@ label.arquivo { cursor: pointer; }
 .msg.ok { background: #e6f4ea; color: #14532d; }
 .msg.err { background: #fdecea; color: #7a1a14; }
 .funil { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; align-items: start; margin-bottom: 1.4rem; }
-.col { background: #eceff3; border-radius: 12px; padding: .8rem; }
+.col { background: #eceff3; border: 2px solid transparent; border-radius: 12px; padding: .8rem; transition: border-color .15s, background .15s; }
+.col.alvo { border: 2px dashed var(--primary); background: #e2eef0; }
 .col h3 { margin: .2rem 0 .8rem; text-transform: capitalize; }
-.cli-card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .9rem; margin-bottom: .8rem; display: grid; gap: .35rem; font-size: .92rem; }
+.cli-card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .9rem; margin-bottom: .8rem; display: grid; gap: .35rem; font-size: .92rem; cursor: grab; }
+.cli-card:active { cursor: grabbing; }
+.cli-card.arrastando { opacity: .45; }
 .cli-card .mudar-etapa { font-size: .8rem; color: var(--muted); }
 .cli-card .linha-botoes { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .3rem; }
 .evento { border-top: 1px solid var(--line); padding: .35rem 0; }

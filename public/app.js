@@ -167,7 +167,7 @@ function cartaoCliente(cli) {
   const aberto = !!historicoAberto[cli.id];
   const linha = (icone, rotulo, valor) => (valor ? `<div>${icone} ${rotulo ? esc(rotulo) + ': ' : ''}${esc(valor)}</div>` : '');
   return `
-  <div class="cli-card" data-id="${esc(cli.id)}">
+  <div class="cli-card" data-id="${esc(cli.id)}" draggable="true" title="Arraste para outra coluna para mudar a etapa">
     <b>${esc(cli.nome)}</b>
     ${linha('📱', '', cli.whatsapp)}
     ${linha('✉️', '', cli.email)}
@@ -205,7 +205,7 @@ function render() {
   $('clientes-contagem').textContent = `Clientes (${filtrados.length} de ${clientes.length})`;
   $('funil').innerHTML = ETAPAS.map((etapa) => {
     const daEtapa = filtrados.filter((c) => (c.etapa || 'interessado') === etapa);
-    return `<div class="col"><h3>${etapa} (${daEtapa.length})</h3>${daEtapa.map(cartaoCliente).join('') || '<small>Nenhum cliente nesta etapa.</small>'}</div>`;
+    return `<div class="col" data-etapa="${etapa}"><h3>${etapa} (${daEtapa.length})</h3>${daEtapa.map(cartaoCliente).join('') || '<small>Nenhum cliente nesta etapa.</small>'}</div>`;
   }).join('');
   $('lembretes').innerHTML = lembretes.length ? lembretes.map((l) => `
     <div class="admin-item" data-lembrete="${esc(l.id)}">
@@ -282,6 +282,49 @@ document.addEventListener('change', async (e) => {
   const cli = clientes.find((c) => c.id === cartao.dataset.id);
   try {
     await api(`/api/crm/clientes/${cli.id}`, { method: 'PUT', body: JSON.stringify({ ...cli, etapa: e.target.value }) });
+    await carregar();
+  } catch (err) { avisar(err.message, false); }
+});
+
+// Arrastar e soltar cartões entre as colunas do funil
+let arrastandoId = null;
+const funilEl = $('funil');
+funilEl.addEventListener('dragstart', (e) => {
+  const cartao = e.target.closest('.cli-card');
+  if (!cartao || e.target.closest('input,select,textarea,button,a,label')) { e.preventDefault(); return; }
+  arrastandoId = cartao.dataset.id;
+  cartao.classList.add('arrastando');
+  e.dataTransfer.effectAllowed = 'move';
+  try { e.dataTransfer.setData('text/plain', arrastandoId); } catch {}
+});
+funilEl.addEventListener('dragend', () => {
+  arrastandoId = null;
+  funilEl.querySelectorAll('.alvo').forEach((el) => el.classList.remove('alvo'));
+  funilEl.querySelectorAll('.arrastando').forEach((el) => el.classList.remove('arrastando'));
+});
+funilEl.addEventListener('dragover', (e) => {
+  const coluna = e.target.closest('.col[data-etapa]');
+  if (!coluna || !arrastandoId) return;
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'move';
+  funilEl.querySelectorAll('.alvo').forEach((el) => { if (el !== coluna) el.classList.remove('alvo'); });
+  coluna.classList.add('alvo');
+});
+funilEl.addEventListener('dragleave', (e) => {
+  const coluna = e.target.closest('.col[data-etapa]');
+  if (coluna && !coluna.contains(e.relatedTarget)) coluna.classList.remove('alvo');
+});
+funilEl.addEventListener('drop', async (e) => {
+  const coluna = e.target.closest('.col[data-etapa]');
+  if (!coluna || !arrastandoId) return;
+  e.preventDefault();
+  const etapa = coluna.dataset.etapa;
+  const cli = clientes.find((c) => c.id === arrastandoId);
+  arrastandoId = null;
+  coluna.classList.remove('alvo');
+  if (!cli || (cli.etapa || 'interessado') === etapa) return;
+  try {
+    await api(`/api/crm/clientes/${cli.id}`, { method: 'PUT', body: JSON.stringify({ ...cli, etapa }) });
     await carregar();
   } catch (err) { avisar(err.message, false); }
 });

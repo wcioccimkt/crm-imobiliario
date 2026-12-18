@@ -5,7 +5,8 @@ CRM **open source** para corretores de imóveis e pequenas imobiliárias, rodand
 ## O que ele faz
 
 - **Clientes interessados** com nome, WhatsApp, e-mail, imóvel de interesse, interesse, bairro desejado, faixa de preço, origem do contato e observações
-- **Funil de vendas** em colunas: interessado → visita → proposta → fechado
+- **Funil de vendas** em colunas: interessado → visita → proposta → fechado,
+  com arrastar e soltar o cartão entre as colunas (ou pelo seletor no cartão)
 - **Histórico completo por cliente**: linha do tempo com cadastro, atendimentos, visitas, notas e mudanças de etapa registradas automaticamente
 - **Atendimentos e visitas** com data, tipo (atendimento, visita, ligação, WhatsApp, proposta) e anotação
 - **Notas livres** por cliente, com data e hora
